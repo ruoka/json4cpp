@@ -1296,10 +1296,7 @@ auto register_tests()
     };
 
     test_case("n_string_backslash_00, [xson]") = [] {
-        // Invalid: backslash 00
-        const auto json_str = R"("\u0000")"s;
-        // Note: This is actually valid per RFC 8259, but some parsers reject it
-        // We'll test that our parser accepts it in y_* section
+        // Note: "\u0000" is valid per RFC 8259; acceptance is covered in the y_* section.
     };
 
     test_case("n_string_escape_x, [xson]") = [] {
@@ -1319,9 +1316,7 @@ auto register_tests()
     };
 
     test_case("n_string_escaped_ctrl_char_tab, [xson]") = [] {
-        // Invalid: escaped ctrl char tab (should be \t)
-        const auto json_str = R"("\	")"s;
-        // Note: This is hard to represent, skipping
+        // Invalid: escaped ctrl char tab (should be \t). Hard to represent in source; skipped.
     };
 
     test_case("n_string_escaped_emoji, [xson]") = [] {
