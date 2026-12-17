@@ -250,6 +250,17 @@ auto register_tests()
         require_eq(static_cast<system_clock::time_point>(o2["Apollo"s]), apollo);
     };
 
+    test_case("Date rejects out-of-range timestamp payload, [xson]") = [] {
+        auto reject_ms = [](std::int64_t ms) {
+            auto ss = std::stringstream{};
+            xson::fast::encode(ss, xson::fson::type::timestamp);
+            xson::fast::encode(ss, ms);
+            require_throws([&]{ (void)xson::fson::parse(ss); });
+        };
+        reject_ms(std::numeric_limits<std::int64_t>::max());
+        reject_ms(std::numeric_limits<std::int64_t>::min());
+    };
+
     test_case("FSON Null, [xson]") = [] {
         auto o1 = object{"Test"s, nullptr};
 

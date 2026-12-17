@@ -316,6 +316,29 @@ auto register_tests()
         require_eq(round_trip(after_epoch), after_epoch);
     };
 
+    test_case("Timestamp rejects out-of-range milliseconds, [xson]") = [] {
+        // The accepted range is the clock duration's numeric_limits, not
+        // numeric_limits<int64_t>: a finer duration cannot hold every int64
+        // millisecond count.
+        using namespace std::chrono;
+        auto decode_ms = [](std::int64_t ms) {
+            auto ss = std::stringstream{};
+            xson::fast::encode(ss, ms);
+            auto tp = system_clock::time_point{};
+            xson::fast::decode(ss, tp);
+            return tp;
+        };
+
+        require_throws([&]{ (void)decode_ms(std::numeric_limits<std::int64_t>::max()); });
+        require_throws([&]{ (void)decode_ms(std::numeric_limits<std::int64_t>::min()); });
+
+        using rep = system_clock::duration::rep;
+        constexpr auto max_ms = duration_cast<milliseconds>(system_clock::duration{std::numeric_limits<rep>::max()});
+        constexpr auto min_ms = duration_cast<milliseconds>(system_clock::duration{std::numeric_limits<rep>::min()});
+        require_eq(decode_ms(max_ms.count()), system_clock::time_point{max_ms});
+        require_eq(decode_ms(min_ms.count()), system_clock::time_point{min_ms});
+    };
+
     return 0;
 }
 
