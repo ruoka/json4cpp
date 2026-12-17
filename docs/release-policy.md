@@ -23,8 +23,7 @@ earlier C++23 lines).
 Pin `v3.3.0` (or a later tag / deliberate commit). Nested `deps/tester` must match the
 parent tree’s tester pin — see
 [YarDB versioning](https://github.com/ruoka/YarDB/blob/master/docs/versioning.md).
-`deps/tester` is `b798ab8` (tester [`v3.1.0`](https://github.com/ruoka/tester/releases/tag/v3.1.0)
-plus the macOS time-zone database note). No tester SemVer bump.
+`deps/tester` is `f6cd8b6` (tester [`v3.1.1`](https://github.com/ruoka/tester/releases/tag/v3.1.1)).
 
 ## What is public
 
