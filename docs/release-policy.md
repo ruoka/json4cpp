@@ -1,7 +1,12 @@
 # Release Policy
 
-## Current status: v3.2.0
+## Current status: v3.3.0
 
+**[`v3.3.0`](https://github.com/ruoka/json4cpp/releases/tag/v3.3.0)** (17 December 2026)
+adds `get` and `get_string_view`. A missing, null, empty, or wrong-type value throws.
+Object field lookup by `string_view` does not allocate the key. A timestamp whose
+millisecond count falls outside `numeric_limits` of `system_clock::duration`'s
+representation is rejected.
 **[`v3.2.0`](https://github.com/ruoka/json4cpp/releases/tag/v3.2.0)** (15 November 2026)
 adds nested `try_get`, `try_string_view` and `try_object`, and `operator string_view`
 for a string value, on the Clang 21 + libc++ modules consume surface (`import xson;`).
@@ -15,9 +20,11 @@ the caller-supplied default.
 first SemVer tag for that surface. Prior tags `v1.0` / `v2.0` are historical (header /
 earlier C++23 lines).
 
-Pin `v3.2.0` (or a later tag / deliberate commit). Nested `deps/tester` must match the
+Pin `v3.3.0` (or a later tag / deliberate commit). Nested `deps/tester` must match the
 parent tree’s tester pin — see
 [YarDB versioning](https://github.com/ruoka/YarDB/blob/master/docs/versioning.md).
+`deps/tester` is `b798ab8` (tester [`v3.1.0`](https://github.com/ruoka/tester/releases/tag/v3.1.0)
+plus the macOS time-zone database note). No tester SemVer bump.
 
 ## What is public
 
